@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.log
+memory/activity.log
+memory/index.npz
+memory/principle_index.npz
+memory/chains.json
+memory/principles.json
+memory/pending_investigation/
+memory/_backup_*/

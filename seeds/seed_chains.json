@@ -1,0 +1,205 @@
+{
+  "next_id": 11,
+  "chains": {
+    "chain_seed_001": {
+      "id": "chain_seed_001",
+      "created": "2026-06-18T00:00:00",
+      "last_seen": "2026-06-18T00:00:00",
+      "type": "memory",
+      "pattern_type": "empty_result",
+      "severity": "P1",
+      "tags": ["Stage2", "empty", "crash", "素材搜索", "静默吞错"],
+      "events": [
+        {
+          "timestamp": "2026-06-18T00:00:00",
+          "summary": "Stage2 素材搜索返回空结果后管线静默继续，selected_index=-1 导致后续渲染崩溃",
+          "workaround": "Stage2 在所有搜索路径后检查结果非空，空则 raise 明确错误信息而非 pass",
+          "result": "成功",
+          "context_snapshot": "搜索冷门关键词时 API 返回空，stage2 不报错继续，stage4 使用 -1 索引访问数组崩溃"
+        }
+      ],
+      "event_count": 1,
+      "source_file": "pipeline/stage2_assets.py"
+    },
+    "chain_seed_002": {
+      "id": "chain_seed_002",
+      "created": "2026-06-18T00:00:00",
+      "last_seen": "2026-06-18T00:00:00",
+      "type": "memory",
+      "pattern_type": "silent_error_swallow",
+      "severity": "P0",
+      "tags": ["except:pass", "静默吞错", "七病灶", "异常处理"],
+      "events": [
+        {
+          "timestamp": "2026-06-18T00:00:00",
+          "summary": "AI 代码中最常见的病灶：except Exception: pass 吞掉所有错误，状态继续走到远处才爆",
+          "workaround": "任何 except: pass 或 except: continue 必须有注释解释为什么安全，否则改成 print(stderr) 或 raise",
+          "result": "成功",
+          "context_snapshot": "Python 代码中多个 try/except:pass 块，API 调用失败被静默吞掉，后续逻辑基于 None 值运行"
+        }
+      ],
+      "event_count": 1,
+      "source_file": "N/A"
+    },
+    "chain_seed_003": {
+      "id": "chain_seed_003",
+      "created": "2026-06-18T00:00:00",
+      "last_seen": "2026-06-18T00:00:00",
+      "type": "memory",
+      "pattern_type": "cross_project_pollution",
+      "severity": "P1",
+      "tags": ["跨项目污染", "pipeline-data.ts", "共享状态", "implicit_state"],
+      "events": [
+        {
+          "timestamp": "2026-06-18T00:00:00",
+          "summary": "pipeline-data.ts 被多个项目共享写入，两个并发管线互相覆盖对方的状态",
+          "workaround": "每个项目使用独立的 pipeline-data 文件，用 project_id 命名隔离",
+          "result": "成功",
+          "context_snapshot": "同时跑两个视频项目时，Stage3 生成的 pipeline-data.ts 被第二个项目覆盖，第一个项目的 Stage4 读到错误的素材数据"
+        }
+      ],
+      "event_count": 1,
+      "source_file": "pipeline/stage3_codegen.py"
+    },
+    "chain_seed_004": {
+      "id": "chain_seed_004",
+      "created": "2026-06-18T00:00:00",
+      "last_seen": "2026-06-18T00:00:00",
+      "type": "memory",
+      "pattern_type": "type_boundary_leak",
+      "severity": "P1",
+      "tags": ["类型边界泄漏", "Python→TypeScript", "组合不验证", "int/string key"],
+      "events": [
+        {
+          "timestamp": "2026-06-18T00:00:00",
+          "summary": "Python dict 的 int key 在 JSON 序列化后变成 string，TypeScript 代码中 obj[key] 静默返回 undefined",
+          "workaround": "Stage3 生成 TypeScript 时显式做 key 类型转换，或在 Python 端统一用 string key",
+          "result": "成功",
+          "context_snapshot": "素材按 scene_index(int) 索引，JSON 后变成 string '0'，TS 端用数字 0 访问返回 undefined"
+        }
+      ],
+      "event_count": 1,
+      "source_file": "pipeline/stage3_codegen.py"
+    },
+    "chain_seed_005": {
+      "id": "chain_seed_005",
+      "created": "2026-06-18T00:00:00",
+      "last_seen": "2026-06-18T00:00:00",
+      "type": "memory",
+      "pattern_type": "missing_post_verification",
+      "severity": "P0",
+      "tags": ["ffprobe", "渲染验证", "比特率", "验证不完整"],
+      "events": [
+        {
+          "timestamp": "2026-06-18T00:00:00",
+          "summary": "Remotion 渲染完成后只看帧数没跑 ffprobe 验证，实际比特率为 0 或文件损坏",
+          "workaround": "渲染后必须 ffprobe 验证：比特率、帧数、分辨率、编码格式，不只看文件存在和帧数",
+          "result": "成功",
+          "context_snapshot": "渲染输出 30MB MP4，帧数正确 900 帧，但 ffprobe 显示比特率仅 200kbps，实际画质不可用"
+        }
+      ],
+      "event_count": 1,
+      "source_file": "pipeline/run.py"
+    },
+    "chain_seed_006": {
+      "id": "chain_seed_006",
+      "created": "2026-06-18T00:00:00",
+      "last_seen": "2026-06-18T00:00:00",
+      "type": "memory",
+      "pattern_type": "timing_mismatch",
+      "severity": "P2",
+      "tags": ["TTS", "时长不匹配", "beat", "词级时间戳"],
+      "events": [
+        {
+          "timestamp": "2026-06-18T00:00:00",
+          "summary": "TTS 返回的词级时间戳与字幕/画面切换不同步，音频时长与预期不符导致画面切换提前或滞后",
+          "workaround": "TTS 后实际测量音频时长，与预期时长比较，差值 >10% 时重新生成或调整画面节奏",
+          "result": "成功",
+          "context_snapshot": "TTS 生成 45 秒音频但预期 30 秒，画面在 30 秒后黑屏 15 秒"
+        }
+      ],
+      "event_count": 1,
+      "source_file": "pipeline/stage3_codegen.py"
+    },
+    "chain_seed_007": {
+      "id": "chain_seed_007",
+      "created": "2026-06-18T00:00:00",
+      "last_seen": "2026-06-18T00:00:00",
+      "type": "memory",
+      "pattern_type": "routing_failure",
+      "severity": "P1",
+      "tags": ["material_source", "素材路由", "隐式假设", "fallback"],
+      "events": [
+        {
+          "timestamp": "2026-06-18T00:00:00",
+          "summary": "material_source 路由字段缺失或拼写错误时没有 fallback，整个素材请求静默失败",
+          "workaround": "material_source 做枚举校验，未知值 fallback 到 'local' 而非静默返回空，加告警日志",
+          "result": "成功",
+          "context_snapshot": "配置里写 material_source='pexels' 但实际 API key 未设置，无 fallback 无报错，素材全部为空"
+        }
+      ],
+      "event_count": 1,
+      "source_file": "pipeline/stage2_assets.py"
+    },
+    "chain_seed_008": {
+      "id": "chain_seed_008",
+      "created": "2026-06-18T00:00:00",
+      "last_seen": "2026-06-18T00:00:00",
+      "type": "memory",
+      "pattern_type": "network_blocked",
+      "severity": "P1",
+      "tags": ["WebFetch", "403", "403_forbidden", "Bing", "Playwright"],
+      "events": [
+        {
+          "timestamp": "2026-06-18T00:00:00",
+          "summary": "WebFetch 被 403 拒绝访问 cn.bing.com — 搜索引擎屏蔽非浏览器 User-Agent",
+          "workaround": "改用 Playwright headless 浏览器直接请求，或使用 WebSearch 工具替代",
+          "result": "成功",
+          "context_snapshot": "搜索素材关键词时 WebFetch 返回 403，需改用真实浏览器请求"
+        }
+      ],
+      "event_count": 1,
+      "source_file": "N/A"
+    },
+    "chain_seed_009": {
+      "id": "chain_seed_009",
+      "created": "2026-06-18T00:00:00",
+      "last_seen": "2026-06-18T00:00:00",
+      "type": "memory",
+      "pattern_type": "asset_path_error",
+      "severity": "P1",
+      "tags": ["public/", "素材路径", "Remotion", "staticFile"],
+      "events": [
+        {
+          "timestamp": "2026-06-18T00:00:00",
+          "summary": "下载的素材未复制到 public/ 目录，Remotion staticFile() 找不到文件渲染报错",
+          "workaround": "Stage2 下载素材后立即复制到 public/<video_id>/ 目录，Stage3 生成的代码使用 staticFile() 引用",
+          "result": "成功",
+          "context_snapshot": "Stage2 下载素材到临时目录但忘记复制到 public/，Stage4 渲染时 staticFile 报 404"
+        }
+      ],
+      "event_count": 1,
+      "source_file": "pipeline/stage2_assets.py"
+    },
+    "chain_seed_010": {
+      "id": "chain_seed_010",
+      "created": "2026-06-18T00:00:00",
+      "last_seen": "2026-06-18T00:00:00",
+      "type": "memory",
+      "pattern_type": "batch_blast_radius",
+      "severity": "P1",
+      "tags": ["批量", "blast_radius", "重渲", "无隔离"],
+      "events": [
+        {
+          "timestamp": "2026-06-18T00:00:00",
+          "summary": "批处理 35 个场景，一个场景的素材缺失导致全部 35 个重渲，无场景级隔离",
+          "workaround": "场景独立渲染 + 失败场景跳过重渲已成功的，不要一个失败全量重来",
+          "result": "成功",
+          "context_snapshot": "批量渲染 35 个场景，第 17 个因为一张图片缺失失败，整个 render 重跑全部 35 个场景"
+        }
+      ],
+      "event_count": 1,
+      "source_file": "pipeline/run.py"
+    }
+  }
+}

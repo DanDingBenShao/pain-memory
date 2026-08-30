@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+.venv/
+venv/
+
+# Tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+
+# Local memory stores (never commit memories — they encode your environment)
+.painmemory/
+
+# Editors / OS
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
+
+# Local trace-replay artifacts (personal data — never commit)
+benchmark/trace_corpus.jsonl
+benchmark/.trace_state.json
+benchmark/trace_audit.md
+
+# A/B experiment artifacts (local data)
+experiment/home_*/
+experiment/runs/

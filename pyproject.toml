@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pain-memory"
+version = "0.1.0"
+description = "Agent-agnostic pain memory: agents remember their failures and stop repeating them."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Pain Memory contributors" }]
+keywords = [
+  "ai-agents", "memory", "error-retrieval", "mcp", "claude-code",
+  "developer-tools", "self-improving", "embedding",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+  "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+# Real semantic embeddings (the default auto backend tries these if installed)
+embeddings = ["sentence-transformers>=2.2"]
+# Everything for development
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+pain-memory = "painmemory.cli:main"
+pm = "painmemory.cli:main"
+pain-memory-mcp = "painmemory.adapters.mcp_server:main"
+
+[project.urls]
+Homepage = "https://github.com/pain-memory/pain-memory"
+
+[tool.setuptools]
+packages = ["painmemory", "painmemory.adapters"]
+
+[tool.setuptools.package-data]
+painmemory = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,149 @@
+{
+  "next_id": 100,
+  "chains": {
+    "chain_seed_001": {
+      "id": "chain_seed_001",
+      "created": "2026-08-29T00:00:00",
+      "last_seen": "2026-08-29T00:00:00",
+      "type": "memory",
+      "pattern_type": "silent_error_swallow",
+      "severity": "P0",
+      "tags": ["except-pass", "silent", "error-handling"],
+      "events": [{
+        "timestamp": "2026-08-29T00:00:00",
+        "summary": "except Exception: pass swallows every error; state keeps moving and blows up far from the cause",
+        "workaround": "Every except: pass / except: continue needs a comment proving it is safe; otherwise re-raise or fail loudly with context",
+        "result": "verified",
+        "context_snapshot": "Swallowed exceptions convert one bug into a later, harder-to-locate bug"
+      }],
+      "event_count": 1,
+      "source_file": "seed"
+    },
+    "chain_seed_002": {
+      "id": "chain_seed_002",
+      "created": "2026-08-29T00:00:00",
+      "last_seen": "2026-08-29T00:00:00",
+      "type": "memory",
+      "pattern_type": "empty_result",
+      "severity": "P1",
+      "tags": ["empty", "search", "pipeline", "crash"],
+      "events": [{
+        "timestamp": "2026-08-29T00:00:00",
+        "summary": "Search/lookup returns empty and the pipeline silently continues, producing index=-1 or None downstream",
+        "workaround": "Check results non-empty after every search path; raise with context instead of passing on empty",
+        "result": "verified",
+        "context_snapshot": "Empty results are a valid outcome, not an error object — only explicit checks catch them"
+      }],
+      "event_count": 1,
+      "source_file": "seed"
+    },
+    "chain_seed_003": {
+      "id": "chain_seed_003",
+      "created": "2026-08-29T00:00:00",
+      "last_seen": "2026-08-29T00:00:00",
+      "type": "memory",
+      "pattern_type": "boundary_contract",
+      "severity": "P1",
+      "tags": ["api", "network", "timeout", "403"],
+      "events": [{
+        "timestamp": "2026-08-29T00:00:00",
+        "summary": "External API calls fail on rate limits, auth expiry, or region blocks mid-run",
+        "workaround": "Wrap cross-boundary calls with retry/backoff, explicit timeout, and an auth-validity precheck",
+        "result": "verified",
+        "context_snapshot": "Network boundaries fail independently of code correctness"
+      }],
+      "event_count": 1,
+      "source_file": "seed"
+    },
+    "chain_seed_004": {
+      "id": "chain_seed_004",
+      "created": "2026-08-29T00:00:00",
+      "last_seen": "2026-08-29T00:00:00",
+      "type": "memory",
+      "pattern_type": "global_state_pollution",
+      "severity": "P1",
+      "tags": ["state", "config", "override", "global"],
+      "events": [{
+        "timestamp": "2026-08-29T00:00:00",
+        "summary": "Global/singleton config mutated in one module changes behavior in unrelated modules or later runs",
+        "workaround": "Pass config explicitly; if mutation is required, snapshot/restore around the mutation and assert restoration",
+        "result": "verified",
+        "context_snapshot": "Shared mutable state makes failures non-local and non-reproducible"
+      }],
+      "event_count": 1,
+      "source_file": "seed"
+    },
+    "chain_seed_005": {
+      "id": "chain_seed_005",
+      "created": "2026-08-29T00:00:00",
+      "last_seen": "2026-08-29T00:00:00",
+      "type": "memory",
+      "pattern_type": "unverified_output",
+      "severity": "P1",
+      "tags": ["verify", "test", "assert"],
+      "events": [{
+        "timestamp": "2026-08-29T00:00:00",
+        "summary": "Generated artifact (file, string, schema) assumed correct without verification; consumer fails later",
+        "workaround": "Verify immediately after generation — schema check, round-trip parse, or probe read before proceeding",
+        "result": "verified",
+        "context_snapshot": "Anything not verified at generation time is verified by the consumer, at higher cost"
+      }],
+      "event_count": 1,
+      "source_file": "seed"
+    },
+    "chain_seed_006": {
+      "id": "chain_seed_006",
+      "created": "2026-08-29T00:00:00",
+      "last_seen": "2026-08-29T00:00:00",
+      "type": "memory",
+      "pattern_type": "string_replacement_integrity",
+      "severity": "P2",
+      "tags": ["regex", "replace", "sed", "integrity"],
+      "events": [{
+        "timestamp": "2026-08-29T00:00:00",
+        "summary": "Regex/sed string surgery on structured text (code, JSON) breaks syntax or over-matches",
+        "workaround": "Operate on parsed structures (AST/JSON parser) when available; anchor regexes and diff-verify the result",
+        "result": "verified",
+        "context_snapshot": "Generation is easy, integrity is hard — textual edits need structural verification"
+      }],
+      "event_count": 1,
+      "source_file": "seed"
+    },
+    "chain_seed_007": {
+      "id": "chain_seed_007",
+      "created": "2026-08-29T00:00:00",
+      "last_seen": "2026-08-29T00:00:00",
+      "type": "memory",
+      "pattern_type": "encoding_platform",
+      "severity": "P2",
+      "tags": ["encoding", "windows", "utf-8", "path"],
+      "events": [{
+        "timestamp": "2026-08-29T00:00:00",
+        "summary": "UnicodeEncodeError on Windows consoles / path separators break cross-platform scripts",
+        "workaround": "Reconfigure stdout to utf-8 with errors=replace; use pathlib and explicit encoding='utf-8' on every file open",
+        "result": "verified",
+        "context_snapshot": "Platform defaults (cp936/gbk, backslash paths) leak into otherwise portable code"
+      }],
+      "event_count": 1,
+      "source_file": "seed"
+    },
+    "chain_seed_008": {
+      "id": "chain_seed_008",
+      "created": "2026-08-29T00:00:00",
+      "last_seen": "2026-08-29T00:00:00",
+      "type": "memory",
+      "pattern_type": "stale_dependency",
+      "severity": "P2",
+      "tags": ["npm", "pip", "cache", "install"],
+      "events": [{
+        "timestamp": "2026-08-29T00:00:00",
+        "summary": "Package manager fails on stale cache, version conflicts, or lockfile drift (npm ERR!, pip resolution)",
+        "workaround": "Clear the cache, pin versions, and re-run once before diagnosing deeper; record which fix actually worked",
+        "result": "verified",
+        "context_snapshot": "Most install failures are environment state, not code"
+      }],
+      "event_count": 1,
+      "source_file": "seed"
+    }
+  }
+}

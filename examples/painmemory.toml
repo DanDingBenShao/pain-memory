@@ -1,0 +1,51 @@
+# Pain Memory configuration example.
+# Place as `painmemory.toml` in your project root (or ~/.painmemory/config.toml).
+# Priority: defaults < this file < PAIN_MEMORY_* env vars < CLI flags.
+
+# Injection language: "en" (default) or "zh" (原版中文风格)
+locale = "en"
+
+# Memory injection gate; raise it if you see false positives
+threshold = 0.70
+# Elevated gate when a tool touches paths outside the current project
+cross_scope_threshold = 0.78
+# Write-side dedup: near-identical failures append a recurrence event
+dedup_threshold = 0.88
+
+# Max injections per step / per task entry
+max_results_detector = 2
+max_results_retriever = 3
+
+# Unverified (speculative) memories stay out of task-entry retrieval
+# until they have recurred this many times
+speculative_min_recurrence = 3
+
+# Where stores live; per-project subdirs are hashed from the project root
+# home = "~/.painmemory"
+# scope = "my-project"          # pin a scope instead of auto-detection
+
+# Independent LLM judge — any OpenAI-compatible endpoint.
+# Leave empty to run in match-only mode (no new memories written).
+[judge]
+base_url = "https://api.deepseek.com/v1"
+model = "deepseek-chat"
+# api_key = "sk-..."           # or set PAIN_MEMORY_JUDGE_API_KEY / DEEPSEEK_API_KEY
+timeout = 15.0
+
+# Embedding backend:
+#   auto    try server → openai → ollama → st → ngram → hash (default)
+#   server  local persistent embedding server (scripts/embed_server.py)
+#   openai  any OpenAI-compatible /embeddings endpoint
+#   ollama  Ollama with an embedding model
+#   st      direct sentence-transformers (cold start ~13s)
+#   ngram   zero-dependency char n-gram lexical semantics (multilingual)
+#   hash    deterministic mock — no semantics, always available
+[embedder]
+backend = "auto"
+model = "BAAI/bge-base-zh-v1.5"
+server_url = "http://127.0.0.1:15901"
+ollama_url = "http://localhost:11434"
+ollama_model = "bge-m3:latest"
+# openai_base_url = "https://open.bigmodel.cn/api/paas/v4"
+# openai_model = "embedding-3"
+# openai_api_key = "..."

@@ -1,0 +1,38 @@
+{
+  "corpus_size": 18615,
+  "error_rate_strict": 0.030727907601396723,
+  "error_rate_loose": 0.0408272898200376,
+  "noise_sim_p90": 0.6708098411560058,
+  "noise_sim_p95": 0.6912005424499512,
+  "noise_sim_p99": 0.7279765772819519,
+  "injections": {
+    "0.5": {
+      "injected": 18285,
+      "false_positives": 17713
+    },
+    "0.55": {
+      "injected": 17382,
+      "false_positives": 16816
+    },
+    "0.6": {
+      "injected": 12619,
+      "false_positives": 12086
+    },
+    "0.65": {
+      "injected": 3618,
+      "false_positives": 3279
+    },
+    "0.7": {
+      "injected": 655,
+      "false_positives": 594
+    },
+    "0.75": {
+      "injected": 43,
+      "false_positives": 35
+    },
+    "0.8": {
+      "injected": 4,
+      "false_positives": 4
+    }
+  }
+}

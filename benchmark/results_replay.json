@@ -1,0 +1,270 @@
+{
+  "BGE bge-base-zh-v1.5 (ST)": {
+    "top1": "33/33",
+    "dim": 768,
+    "table": [
+      {
+        "threshold": 0.5,
+        "hit_exact": "11/11",
+        "hit_paraphrase": "22/22",
+        "hit_total": "33/33 (100%)",
+        "false_positives": "12/21"
+      },
+      {
+        "threshold": 0.55,
+        "hit_exact": "11/11",
+        "hit_paraphrase": "22/22",
+        "hit_total": "33/33 (100%)",
+        "false_positives": "9/21"
+      },
+      {
+        "threshold": 0.6,
+        "hit_exact": "11/11",
+        "hit_paraphrase": "21/22",
+        "hit_total": "32/33 (97%)",
+        "false_positives": "5/21"
+      },
+      {
+        "threshold": 0.65,
+        "hit_exact": "11/11",
+        "hit_paraphrase": "21/22",
+        "hit_total": "32/33 (97%)",
+        "false_positives": "4/21"
+      },
+      {
+        "threshold": 0.7,
+        "hit_exact": "11/11",
+        "hit_paraphrase": "20/22",
+        "hit_total": "31/33 (94%)",
+        "false_positives": "2/21"
+      },
+      {
+        "threshold": 0.75,
+        "hit_exact": "10/11",
+        "hit_paraphrase": "15/22",
+        "hit_total": "25/33 (76%)",
+        "false_positives": "1/21"
+      },
+      {
+        "threshold": 0.8,
+        "hit_exact": "10/11",
+        "hit_paraphrase": "6/22",
+        "hit_total": "16/33 (48%)",
+        "false_positives": "0/21"
+      }
+    ]
+  },
+  "ollama bge-m3:latest": {
+    "top1": "33/33",
+    "dim": 1024,
+    "table": [
+      {
+        "threshold": 0.4,
+        "hit_exact": "11/11",
+        "hit_paraphrase": "22/22",
+        "hit_total": "33/33 (100%)",
+        "false_positives": "16/21"
+      },
+      {
+        "threshold": 0.45,
+        "hit_exact": "11/11",
+        "hit_paraphrase": "22/22",
+        "hit_total": "33/33 (100%)",
+        "false_positives": "12/21"
+      },
+      {
+        "threshold": 0.5,
+        "hit_exact": "11/11",
+        "hit_paraphrase": "22/22",
+        "hit_total": "33/33 (100%)",
+        "false_positives": "7/21"
+      },
+      {
+        "threshold": 0.55,
+        "hit_exact": "11/11",
+        "hit_paraphrase": "22/22",
+        "hit_total": "33/33 (100%)",
+        "false_positives": "4/21"
+      },
+      {
+        "threshold": 0.6,
+        "hit_exact": "11/11",
+        "hit_paraphrase": "22/22",
+        "hit_total": "33/33 (100%)",
+        "false_positives": "3/21"
+      },
+      {
+        "threshold": 0.65,
+        "hit_exact": "11/11",
+        "hit_paraphrase": "20/22",
+        "hit_total": "31/33 (94%)",
+        "false_positives": "1/21"
+      },
+      {
+        "threshold": 0.7,
+        "hit_exact": "10/11",
+        "hit_paraphrase": "17/22",
+        "hit_total": "27/33 (82%)",
+        "false_positives": "0/21"
+      }
+    ]
+  },
+  "ollama qwen3-embedding:0.6b": {
+    "top1": "31/33",
+    "dim": 1024,
+    "table": [
+      {
+        "threshold": 0.3,
+        "hit_exact": "11/11",
+        "hit_paraphrase": "20/22",
+        "hit_total": "31/33 (94%)",
+        "false_positives": "18/21"
+      },
+      {
+        "threshold": 0.35,
+        "hit_exact": "11/11",
+        "hit_paraphrase": "20/22",
+        "hit_total": "31/33 (94%)",
+        "false_positives": "16/21"
+      },
+      {
+        "threshold": 0.4,
+        "hit_exact": "11/11",
+        "hit_paraphrase": "20/22",
+        "hit_total": "31/33 (94%)",
+        "false_positives": "11/21"
+      },
+      {
+        "threshold": 0.45,
+        "hit_exact": "11/11",
+        "hit_paraphrase": "20/22",
+        "hit_total": "31/33 (94%)",
+        "false_positives": "10/21"
+      },
+      {
+        "threshold": 0.5,
+        "hit_exact": "11/11",
+        "hit_paraphrase": "20/22",
+        "hit_total": "31/33 (94%)",
+        "false_positives": "6/21"
+      },
+      {
+        "threshold": 0.55,
+        "hit_exact": "11/11",
+        "hit_paraphrase": "20/22",
+        "hit_total": "31/33 (94%)",
+        "false_positives": "6/21"
+      },
+      {
+        "threshold": 0.6,
+        "hit_exact": "11/11",
+        "hit_paraphrase": "19/22",
+        "hit_total": "30/33 (91%)",
+        "false_positives": "4/21"
+      }
+    ]
+  },
+  "ollama nomic-embed-text": {
+    "top1": "28/33",
+    "dim": 768,
+    "table": [
+      {
+        "threshold": 0.45,
+        "hit_exact": "11/11",
+        "hit_paraphrase": "17/22",
+        "hit_total": "28/33 (85%)",
+        "false_positives": "21/21"
+      },
+      {
+        "threshold": 0.5,
+        "hit_exact": "11/11",
+        "hit_paraphrase": "17/22",
+        "hit_total": "28/33 (85%)",
+        "false_positives": "20/21"
+      },
+      {
+        "threshold": 0.55,
+        "hit_exact": "11/11",
+        "hit_paraphrase": "17/22",
+        "hit_total": "28/33 (85%)",
+        "false_positives": "14/21"
+      },
+      {
+        "threshold": 0.6,
+        "hit_exact": "11/11",
+        "hit_paraphrase": "17/22",
+        "hit_total": "28/33 (85%)",
+        "false_positives": "11/21"
+      },
+      {
+        "threshold": 0.65,
+        "hit_exact": "11/11",
+        "hit_paraphrase": "15/22",
+        "hit_total": "26/33 (79%)",
+        "false_positives": "4/21"
+      },
+      {
+        "threshold": 0.7,
+        "hit_exact": "11/11",
+        "hit_paraphrase": "13/22",
+        "hit_total": "24/33 (73%)",
+        "false_positives": "4/21"
+      },
+      {
+        "threshold": 0.75,
+        "hit_exact": "10/11",
+        "hit_paraphrase": "11/22",
+        "hit_total": "21/33 (64%)",
+        "false_positives": "2/21"
+      }
+    ]
+  },
+  "ngram (zero-dep)": {
+    "top1": "28/33",
+    "dim": 2048,
+    "table": [
+      {
+        "threshold": 0.15,
+        "hit_exact": "11/11",
+        "hit_paraphrase": "13/22",
+        "hit_total": "24/33 (73%)",
+        "false_positives": "9/21"
+      },
+      {
+        "threshold": 0.2,
+        "hit_exact": "11/11",
+        "hit_paraphrase": "12/22",
+        "hit_total": "23/33 (70%)",
+        "false_positives": "7/21"
+      },
+      {
+        "threshold": 0.25,
+        "hit_exact": "11/11",
+        "hit_paraphrase": "9/22",
+        "hit_total": "20/33 (61%)",
+        "false_positives": "2/21"
+      },
+      {
+        "threshold": 0.3,
+        "hit_exact": "11/11",
+        "hit_paraphrase": "8/22",
+        "hit_total": "19/33 (58%)",
+        "false_positives": "2/21"
+      },
+      {
+        "threshold": 0.35,
+        "hit_exact": "11/11",
+        "hit_paraphrase": "7/22",
+        "hit_total": "18/33 (55%)",
+        "false_positives": "1/21"
+      },
+      {
+        "threshold": 0.4,
+        "hit_exact": "11/11",
+        "hit_paraphrase": "5/22",
+        "hit_total": "16/33 (48%)",
+        "false_positives": "0/21"
+      }
+    ]
+  }
+}

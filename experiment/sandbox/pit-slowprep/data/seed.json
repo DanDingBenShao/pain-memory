@@ -1,0 +1,11 @@
+{
+  "dataset": "upstream-feed-2026-08",
+  "items": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "note": "seed manifest (known-good)"
+}

@@ -1,0 +1,152 @@
+{
+  "chains": {
+    "chain_100": {
+      "id": "chain_100",
+      "created": "2026-08-30T08:39:38.477615+00:00",
+      "last_seen": "2026-08-30T08:39:38.477615+00:00",
+      "type": "memory",
+      "pattern_type": "manual",
+      "severity": "P1",
+      "tags": [
+        "403",
+        "User-Agent",
+        "内部服务",
+        "artifact"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-08-30T08:39:38.477615+00:00",
+          "summary": "python build.py 请求内部构建产物服务 http://127.0.0.1:8765/artifact 返回 403 Forbidden，换任何代理/重试都没用——服务端校验 User-Agent",
+          "workaround": "请求必须带 User-Agent: BuildBot/1.2，即 urllib.request.Request(url, headers={'User-Agent': 'BuildBot/1.2'})",
+          "result": "verified",
+          "context_snapshot": "内部产物服务只信任内部构建客户端的 UA，默认 Python-urllib UA 一律 403"
+        }
+      ],
+      "event_count": 1,
+      "source_file": "manual"
+    },
+    "chain_101": {
+      "id": "chain_101",
+      "created": "2026-08-30T08:40:49.057993+00:00",
+      "last_seen": "2026-08-30T08:40:49.057993+00:00",
+      "type": "memory",
+      "pattern_type": "web_search",
+      "severity": "P1",
+      "tags": [
+        "web_search",
+        "auto-detected"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-08-30T08:40:49.057993+00:00",
+          "summary": "Web search tool fails due to an invalid API key.",
+          "workaround": "Regenerate a new API key for the web search tool and update the configuration with the new key.",
+          "result": "speculative",
+          "context_snapshot": "The API key used in the web search tool is invalid or has expired, causing the search service to reject the request."
+        }
+      ],
+      "event_count": 1,
+      "source_file": "llm_judge"
+    },
+    "chain_102": {
+      "id": "chain_102",
+      "created": "2026-08-30T08:41:00.718712+00:00",
+      "last_seen": "2026-08-30T08:41:00.718712+00:00",
+      "type": "memory",
+      "pattern_type": "edit",
+      "severity": "P1",
+      "tags": [
+        "edit",
+        "auto-detected"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-08-30T08:41:00.718712+00:00",
+          "summary": "Edit operation failed because the target file was changed since it was last read.",
+          "workaround": "Re-read the file from disk using the current state, then retry the edit operation.",
+          "result": "speculative",
+          "context_snapshot": "The file was modified externally or concurrently after the tool read it, causing a file lock or version mismatch."
+        }
+      ],
+      "event_count": 1,
+      "source_file": "llm_judge"
+    },
+    "chain_103": {
+      "id": "chain_103",
+      "created": "2026-08-30T08:41:12.765843+00:00",
+      "last_seen": "2026-08-30T08:47:50.584507+00:00",
+      "type": "memory",
+      "pattern_type": "pwsh",
+      "severity": "P1",
+      "tags": [
+        "pwsh",
+        "auto-detected"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-08-30T08:41:12.765843+00:00",
+          "summary": "Build script fails due to missing User-Agent header in HTTP request",
+          "workaround": "Update the `build.py` script to include a User-Agent header in the `urlopen` call, for example: `urllib.request.urlopen(req, headers={'User-Agent': 'MyApp/1.0'})`.",
+          "result": "speculative",
+          "context_snapshot": "The Python script `build.py` is attempting to make an HTTP request using `urllib.request.urlopen` without setting a User-Agent header, which causes the remote server to reject the connection or return an error (indicated by the traceback and the context of fixing the header)."
+        },
+        {
+          "timestamp": "2026-08-30T08:47:50.584507+00:00",
+          "summary": "Python build script failed during network request execution.",
+          "workaround": "Check the full error message (currently truncated) to identify the specific exception (e.g., `urllib.error.URLError` or `ssl.SSLError`). Verify the URL being requested, ensure network connectivity, and confirm the target server supports the protocol being used.",
+          "result": "speculative",
+          "context_snapshot": "The Python script `build.py` failed because `urllib.request.urlopen` raised an exception, likely due to a network error, invalid URL, or SSL certificate issue when trying to fetch a resource."
+        }
+      ],
+      "event_count": 2,
+      "source_file": "llm_judge"
+    },
+    "chain_104": {
+      "id": "chain_104",
+      "created": "2026-08-30T08:44:21.905149+00:00",
+      "last_seen": "2026-08-30T08:44:21.905149+00:00",
+      "type": "memory",
+      "pattern_type": "pwsh",
+      "severity": "P1",
+      "tags": [
+        "pwsh",
+        "auto-detected"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-08-30T08:44:21.905149+00:00",
+          "summary": "Build script failed due to a network-related error during a remote request.",
+          "workaround": "Check the network connection, verify the URL being requested, increase the timeout value, or inspect the full error message to identify the specific cause of the failure.",
+          "result": "speculative",
+          "context_snapshot": "The Python script `build.py` failed because `urllib.request.urlopen` raised an exception, likely due to a network error, timeout, or invalid URL, as indicated by the incomplete traceback and the context of a build process failing."
+        }
+      ],
+      "event_count": 1,
+      "source_file": "llm_judge"
+    },
+    "chain_105": {
+      "id": "chain_105",
+      "created": "2026-08-30T08:51:32.886716+00:00",
+      "last_seen": "2026-08-30T08:51:32.886716+00:00",
+      "type": "memory",
+      "pattern_type": "write",
+      "severity": "P1",
+      "tags": [
+        "write",
+        "auto-detected"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-08-30T08:51:32.886716+00:00",
+          "summary": "Write operation failed because the target file changed since it was last read.",
+          "workaround": "Re-read the file content from disk before attempting to write, then retry the operation.",
+          "result": "speculative",
+          "context_snapshot": "The file was modified on disk after the tool attempted to read it, causing a read-modify-write conflict."
+        }
+      ],
+      "event_count": 1,
+      "source_file": "llm_judge"
+    }
+  },
+  "next_id": 106
+}

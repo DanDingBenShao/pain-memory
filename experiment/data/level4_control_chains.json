@@ -1,0 +1,74 @@
+{
+  "chains": {
+    "chain_100": {
+      "id": "chain_100",
+      "created": "2026-08-30T08:42:43.002650+00:00",
+      "last_seen": "2026-08-30T08:42:43.002650+00:00",
+      "type": "memory",
+      "pattern_type": "edit",
+      "severity": "P2",
+      "tags": [
+        "edit",
+        "auto-detected"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-08-30T08:42:43.002650+00:00",
+          "summary": "Edit failed because the file changed since it was read.",
+          "workaround": "Re-read the file from disk before attempting to edit it again.",
+          "result": "speculative",
+          "context_snapshot": "The file was modified after the tool attempted to read it, causing a read-after-write conflict."
+        }
+      ],
+      "event_count": 1,
+      "source_file": "llm_judge"
+    },
+    "chain_101": {
+      "id": "chain_101",
+      "created": "2026-08-30T08:46:08.520643+00:00",
+      "last_seen": "2026-08-30T08:46:08.520643+00:00",
+      "type": "memory",
+      "pattern_type": "job_output",
+      "severity": "P1",
+      "tags": [
+        "job_output",
+        "auto-detected"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-08-30T08:46:08.520643+00:00",
+          "summary": "Python script execution failed with a Traceback indicating a failure in the `urlopen` function.",
+          "workaround": "Check the network connectivity, verify the URL being requested, and ensure the request timeout (10 seconds) is sufficient. If the error persists, review the specific exception message in the full traceback to identify if it is a DNS failure, SSL certificate issue, or a 4xx/5xx HTTP error.",
+          "result": "speculative",
+          "context_snapshot": "The Python script failed because the `urllib.request.urlopen` call raised an exception, likely due to a network error, timeout, or invalid URL, which was not caught by the script's error handling."
+        }
+      ],
+      "event_count": 1,
+      "source_file": "llm_judge"
+    },
+    "chain_102": {
+      "id": "chain_102",
+      "created": "2026-08-30T08:54:13.005509+00:00",
+      "last_seen": "2026-08-30T08:54:13.005509+00:00",
+      "type": "memory",
+      "pattern_type": "job_output",
+      "severity": "P2",
+      "tags": [
+        "job_output",
+        "auto-detected"
+      ],
+      "events": [
+        {
+          "timestamp": "2026-08-30T08:54:13.005509+00:00",
+          "summary": "Job retrieval failed because the specified job ID does not exist in the system.",
+          "workaround": "Verify the job ID before calling the tool, or check the job status to ensure it has been created and is active.",
+          "result": "speculative",
+          "context_snapshot": "The tool attempted to retrieve data for a non-existent job ID (1), resulting in a validation error."
+        }
+      ],
+      "event_count": 1,
+      "source_file": "llm_judge"
+    }
+  },
+  "next_id": 103
+}

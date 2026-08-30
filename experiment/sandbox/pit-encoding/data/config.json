@@ -1,0 +1,20 @@
+﻿{
+  "stages": [
+    {
+      "stage": "stage1",
+      "task": "素材下载",
+      "mode": "verbose"
+    },
+    {
+      "stage": "stage2",
+      "task": "字幕生成",
+      "mode": "normal"
+    },
+    {
+      "stage": "stage3",
+      "task": "渲染输出",
+      "mode": "strict"
+    }
+  ],
+  "strict_verify": true
+}

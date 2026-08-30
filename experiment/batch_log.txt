@@ -1,0 +1,27 @@
+=== batch: treated run 1 ===
+{"host": "dsh", "pit": "pit-ua", "group": "treated", "run": 1, "success": true, "timed_out": false, "wall_s": 86.9, "injections": 2, "store": "C:\\Users\\16535\\pain-memory\\experiment\\home_treated", "tool_calls": null, "failed_calls": null}
+=== batch: control run 1 ===
+{"host": "dsh", "pit": "pit-ua", "group": "control", "run": 1, "success": true, "timed_out": false, "wall_s": 97.2, "injections": 0, "store": "C:\\Users\\16535\\pain-memory\\experiment\\home_control", "tool_calls": null, "failed_calls": null}
+=== batch: treated run 2 ===
+{"host": "dsh", "pit": "pit-ua", "group": "treated", "run": 2, "success": true, "timed_out": false, "wall_s": 84.1, "injections": 1, "store": "C:\\Users\\16535\\pain-memory\\experiment\\home_treated", "tool_calls": null, "failed_calls": null}
+=== batch: control run 2 ===
+{"host": "dsh", "pit": "pit-ua", "group": "control", "run": 2, "success": true, "timed_out": false, "wall_s": 63.4, "injections": 0, "store": "C:\\Users\\16535\\pain-memory\\experiment\\home_control", "tool_calls": null, "failed_calls": null}
+=== batch: treated run 3 ===
+{"host": "dsh", "pit": "pit-ua", "group": "treated", "run": 3, "success": true, "timed_out": false, "wall_s": 126.4, "injections": 1, "store": "C:\\Users\\16535\\pain-memory\\experiment\\home_treated", "tool_calls": null, "failed_calls": null}
+=== batch: control run 3 ===
+{"host": "dsh", "pit": "pit-ua", "group": "control", "run": 3, "success": true, "timed_out": false, "wall_s": 87.0, "injections": 0, "store": "C:\\Users\\16535\\pain-memory\\experiment\\home_control", "tool_calls": null, "failed_calls": null}
+=== batch: treated run 4 ===
+{"host": "dsh", "pit": "pit-ua", "group": "treated", "run": 4, "success": true, "timed_out": false, "wall_s": 85.4, "injections": 1, "store": "C:\\Users\\16535\\pain-memory\\experiment\\home_treated", "tool_calls": null, "failed_calls": null}
+=== batch: control run 4 ===
+{"host": "dsh", "pit": "pit-ua", "group": "control", "run": 4, "success": true, "timed_out": false, "wall_s": 97.3, "injections": 0, "store": "C:\\Users\\16535\\pain-memory\\experiment\\home_control", "tool_calls": null, "failed_calls": null}
+group     run  ok     calls  failed  inj  wall_s 
+treated   1    True   None   None    2    86.9   
+control   1    True   None   None    0    97.2   
+treated   2    True   None   None    1    84.1   
+control   2    True   None   None    0    63.4   
+treated   3    True   None   None    1    126.4  
+control   3    True   None   None    0    87.0   
+treated   4    True   None   None    1    85.4   
+control   4    True   None   None    0    97.3   
+[treated] n=4 success=4/4 avg_calls=0.0 avg_failed=0.0 avg_wall=95.7s
+[control] n=4 success=4/4 avg_calls=0.0 avg_failed=0.0 avg_wall=86.2s

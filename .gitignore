@@ -31,3 +31,6 @@ benchmark/trace_audit.md
 # A/B experiment artifacts (local data)
 experiment/home_*/
 experiment/runs/
+
+# CI workflow: token lacks  scope; re-enable via web UI or scoped token
+.github/

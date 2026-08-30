@@ -364,3 +364,35 @@ exit. The unit-tested path is sound; the engineering gap is engine warm-up
 **Metric caveat:** `tool_calls`/`failed_calls` parse as null — the zstd
 session-log locator fails under the batch runner; wall_s and injections are
 unaffected.
+
+### Level 4 补充：token 成本补算（事后从 DSH 会话存档提取）
+
+DSH 会话轨迹（session.jsonl.zstd）在 `assistant/message` 事件上携带每次
+LLM 请求的 `usage.inputTokens / outputTokens`，据此对 5 对批次全部 10 个
+会话补算（模型均为本地 qwen3.5:4b，token 无 API 费用，但对应 GPU 时间；
+input 每步重发全上下文）：
+
+| group | avg in tok | avg out tok | avg tool calls |
+|---|---|---|---|
+| treated | 108,619 | 1,490 | 9.4 |
+| control | 107,036 | 1,221 | 9.0 |
+
+注入文本本身（每条约 700 字符 ≈ 200 token）在 ~108k 的会话输入中可忽略
+（<2%）。两组成本结构基本持平：治疗组的注入开销与控制组的自我捕获开销
+相互抵消——再次与"控制组一轮即自进化追平"的解读一致。
+
+### 指标诚实评估（当前证据链到底证明了什么）
+
+已测：时间（wall_s，含引擎本地 GPU 开销）、成功率（10/10 vs 10/10）、
+token（上表，事后补算）。**三者在这个 pit 上均无区分度**。当前证据链
+证明的是"机制存在且回环工作"（捕获 → 频率门控 → 注入 → 应用），而
+**不是**"显著降低时间/成本"。要支撑后者需要：
+
+1. 更贵的 pit：冷启动会真实失败/超时/放弃的坑（成功率才有区分度）；
+2. 多步长任务：记忆避免同一坑反复踩（token/时间才拉得开）；
+3. 常规采集 token/calls/success（本次为事后补算；运行器
+   find_newest_session 未按 run 目录 slug 定位会话，待修）。
+
+另一个未入 token 账的真实成本：引擎每次工具结果冷启动 python+torch+BGE
+（30-60s GPU）+ judge 调用——当前实现把它付在了 wall time 里，两边都有；
+热守护（常驻引擎）是削减该项的正解。
